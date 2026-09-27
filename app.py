@@ -358,30 +358,30 @@ with tab1:
                     dup_text = "⚠️ Duplicate Cluster" if result.is_duplicate_cluster else "✅ Unique Incident"
                     st.metric("Cluster Status", dup_text)
 
-                    # Ticket Details Box (Dark Slate #1E293B Theme)
-                    st.markdown(
-                        f"""
-                        <div style="background: #1E293B; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 14px 18px; margin-top: 14px; margin-bottom: 14px; color: #F8FAFC;">
-                            <b>Ticket Reference:</b> <code style="color: #38BDF8; background: rgba(56, 189, 248, 0.15); padding: 3px 8px; border-radius: 4px; font-weight: 700;">{new_complaint_id}</code> | 
-                            <b>Ward:</b> <span style="color: #CBD5E1; font-weight: 600;">{selected_ward}</span><br>
-                            <div style="font-size: 0.95rem; margin-top: 6px; color: #E2E8F0;">
-                                <b>Summary (English):</b> <i>{result.summary_en}</i>
-                            </div>
+                # Ticket Details Box (Dark Slate #1E293B Theme) - 100% Full Width
+                st.markdown(
+                    f"""
+                    <div style="background: #1E293B; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 14px 18px; margin-top: 14px; margin-bottom: 14px; color: #F8FAFC;">
+                        <b>Ticket Reference:</b> <code style="color: #38BDF8; background: rgba(56, 189, 248, 0.15); padding: 3px 8px; border-radius: 4px; font-weight: 700;">{new_complaint_id}</code> | 
+                        <b>Ward:</b> <span style="color: #CBD5E1; font-weight: 600;">{selected_ward}</span><br>
+                        <div style="font-size: 0.95rem; margin-top: 6px; color: #E2E8F0;">
+                            <b>Summary (English):</b> <i>{result.summary_en}</i>
                         </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
-                    # Citizen response in local language
-                    st.markdown("##### 📩 Citizen Acknowledgment (Delivered in Citizen's Language)")
-                    st.success(f"💬 {result.citizen_response_local}")
+                # Citizen response in local language - 100% Full Width
+                st.markdown("##### 📩 Citizen Acknowledgment (Delivered in Citizen's Language)")
+                st.success(f"💬 {result.citizen_response_local}")
 
-                    # Official action plan
-                    st.markdown("##### 🛠️ Official Field Action Plan (For Ward Officer / MP Office)")
-                    st.info(f"📋 **Action Directives:**\n\n{result.official_action_plan}")
+                # Official action plan - 100% Full Width
+                st.markdown("##### 🛠️ Official Field Action Plan (For Ward Officer / MP Office)")
+                st.info(f"📋 **Action Directives:**\n\n{result.official_action_plan}")
 
-                    # Notification
-                    st.toast(f"Complaint {new_complaint_id} logged and triaged successfully!", icon="✅")
+                # Notification
+                st.toast(f"Complaint {new_complaint_id} logged and triaged successfully!", icon="✅")
 
 
 # ========================================================
@@ -456,7 +456,14 @@ with tab2:
             st.markdown("##### 📍 Geographic Grievance Distribution")
             map_data = filtered_df.dropna(subset=["latitude", "longitude"])
             if not map_data.empty:
-                st.map(map_data[["latitude", "longitude"]], zoom=11, size=150, color="#EF4444")
+                st.map(
+                    map_data,
+                    latitude="latitude",
+                    longitude="longitude",
+                    zoom=11,
+                    size=150,
+                    color="#EF4444",
+                )
             else:
                 st.info("No geospatial coordinates match the current filter selection.")
 
